@@ -18,3 +18,9 @@ class FeaturedProductView(generics.ListAPIView):
 
     def get_queryset(self):
         return Product.objects.filter(featured=True)
+class ProductListAPIView(generics.ListAPIView):
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializer
+
+    def get_serializer_context(self):
+        return {"request": self.request}
